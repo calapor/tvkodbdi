@@ -117,4 +117,3 @@ function DownloadSearchLink({ series, downloadDomain }) {
         </a>
     );
 }
-
