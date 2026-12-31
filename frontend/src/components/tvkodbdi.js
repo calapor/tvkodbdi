@@ -127,15 +127,12 @@ function TVKodiApp() {
             fetchRuntimeData();
         }
         document.addEventListener('visibilitychange', handleVisibilityChange);
-        // Cleanup on unmount
-        return () => {
-            document.removeEventListener('visibilitychange', handleVisibilityChange);
-        };
-
         // Set up polling every xx seconds
         const intervalId = setInterval(fetchRuntimeData, POLL_INTERVAL_MS);
-        // Clean up on unmount
-        return () => clearInterval(intervalId);
+        return () => {
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
+            clearInterval(intervalId);
+        };
     }, []);
 
 

@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { formatDaysAgo } from '../utils/dateUtils';
 import '../App.css';
+import { LastDownloadedEpisodeCell } from './StreamingServicePicker';
 
 import { searchlink1,
          searchlink2,
          urllink1,
          urllink2,
-         handleKodiClick,
-         slugify
+         handleKodiClick
        } from '../utils/common';
 
 
@@ -52,19 +52,15 @@ export default function CurrentShows({ favorites, loading, showDownloadedCol }) 
                         .map((series) => {
                             const today = new Date();
                             const nextAiredDate = new Date(series.nextAiredDate);
-                            const lastAiredDate = new Date(series.lastAiredDate);
-
                             let lastSeason = series.lastEpisode?.season ?? null;
                             let lastEpisode = series.lastEpisode?.episode ?? null;
-                            let localSeason = series.mostRecentLocal?.season ?? null;
-                            let localEpisode = series.mostRecentLocal?.episode ?? null;
 
                             let daysUntilNext = !isNaN(nextAiredDate)
                                 ? Math.ceil((nextAiredDate - today) / (1000 * 60 * 60 * 24))
                                 : null;
 
                             return (
-                                <tr key={series.id}>
+                                <tr key={series.id ?? series.name}>
 
                                     <td>
                                         {(() => {
@@ -90,34 +86,7 @@ export default function CurrentShows({ favorites, loading, showDownloadedCol }) 
                                     <td>{series.name}</td>
                                     <td>{series.lastAiredDate}</td>
                                     <td>{lastSeason && lastEpisode ? `S${lastSeason}E${lastEpisode}` : ''}</td>
-                                    {showDownloadedCol && (
-                                        <td>
-                                            {localSeason && localEpisode ? (
-                                                <>
-                                                    {`S${localSeason}E${localEpisode}`}
-                                                    {(lastEpisode > localEpisode || lastSeason > localSeason) && (
-                                                        <a
-                                                            href={`${downloadDomain}${slugify(series.name)}`}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            style={{marginLeft: '6px', textDecoration: 'none'}}
-                                                        >
-                                                            ⚠️
-                                                        </a>
-                                                    )}
-                                                </>
-                                            ) : (
-                                                <a
-                                                    href={`${downloadDomain}${slugify(series.name)}`}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    style={{marginLeft: '6px', textDecoration: 'none'}}
-                                                >
-                                                    ⚠️
-                                                </a>
-                                            )}
-                                        </td>
-                                    )}
+                                    {showDownloadedCol && <LastDownloadedEpisodeCell series={series} downloadDomain={downloadDomain} rowKey={`current-upcoming:${series.id ?? series.name}`} />}
                                     <td>{series.nextAiredDate}</td>
                                     <td className={daysUntilNext <= 3 ? 'days-soon' : ''}>
                                         {daysUntilNext !== null && daysUntilNext >= 0 ? `${daysUntilNext} days` : '-'}
@@ -160,15 +129,13 @@ export default function CurrentShows({ favorites, loading, showDownloadedCol }) 
 
                             const lastSeason = series.lastEpisode?.season ?? null;
                             const lastEpisode = series.lastEpisode?.episode ?? null;
-                            const localSeason = series.mostRecentLocal?.season ?? null;
-                            const localEpisode = series.mostRecentLocal?.episode ?? null;
 
                             const daysSinceLast = lastAiredDate && !isNaN(lastAiredDate)
                                 ? Math.ceil((today - lastAiredDate) / (1000 * 60 * 60 * 24) * -1)
                                 : null;
 
                             return (
-                                <tr key={series.id}>
+                                <tr key={series.id ?? series.name}>
 
                                     <td>
                                         {(() => {
@@ -194,34 +161,7 @@ export default function CurrentShows({ favorites, loading, showDownloadedCol }) 
                                     <td>{series.name}</td>
                                     <td>{series.lastAiredDate}</td>
                                     <td>{lastSeason && lastEpisode ? `S${lastSeason}E${lastEpisode}` : ''}</td>
-                                    {showDownloadedCol && (
-                                        <td>
-                                            {localSeason && localEpisode ? (
-                                                <>
-                                                    {`S${localSeason}E${localEpisode}`}
-                                                    {(lastEpisode > localEpisode || lastSeason > localSeason) && (
-                                                        <a
-                                                            href={`${downloadDomain}${slugify(series.name)}`}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            style={{marginLeft: '6px', textDecoration: 'none'}}
-                                                        >
-                                                            ⚠️
-                                                        </a>
-                                                    )}
-                                                </>
-                                            ) : (
-                                                <a
-                                                    href={`${downloadDomain}${slugify(series.name)}`}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    style={{marginLeft: '6px', textDecoration: 'none'}}
-                                                >
-                                                    ⚠️
-                                                </a>
-                                            )}
-                                        </td>
-                                    )}
+                                    {showDownloadedCol && <LastDownloadedEpisodeCell series={series} downloadDomain={downloadDomain} rowKey={`current-recent:${series.id ?? series.name}`} />}
                                     <td>{daysSinceLast ? `${daysSinceLast * -1} days ago` : '-'}</td>
                                     <td>{series.status}</td>
                                 </tr>
@@ -263,15 +203,13 @@ export default function CurrentShows({ favorites, loading, showDownloadedCol }) 
 
                             let lastSeason = series.lastEpisode?.season ?? null;
                             let lastEpisode = series.lastEpisode?.episode ?? null;
-                            let localSeason = series.mostRecentLocal?.season ?? null;
-                            let localEpisode = series.mostRecentLocal?.episode ?? null;
 
                             const daysSinceLast = lastAiredDate && !isNaN(lastAiredDate)
                                 ? Math.ceil((today - lastAiredDate) / (1000 * 60 * 60 * 24) * -1)
                                 : null;
 
                             return (
-                                <tr key={series.id}>
+                                <tr key={series.id ?? series.name}>
 
                                     <td>
                                         {(() => {
@@ -297,34 +235,7 @@ export default function CurrentShows({ favorites, loading, showDownloadedCol }) 
                                     <td>{series.name}</td>
                                     <td>{series.lastAiredDate}</td>
                                     <td>{lastSeason && lastEpisode ? `S${lastSeason}E${lastEpisode}` : ''}</td>
-                                    {showDownloadedCol && (
-                                        <td>
-                                            {localSeason && localEpisode ? (
-                                                <>
-                                                    {`S${localSeason}E${localEpisode}`}
-                                                    {(lastEpisode > localEpisode || lastSeason > localSeason) && (
-                                                        <a
-                                                            href={`${downloadDomain}${slugify(series.name)}`}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            style={{marginLeft: '6px', textDecoration: 'none'}}
-                                                        >
-                                                            ⚠️
-                                                        </a>
-                                                    )}
-                                                </>
-                                            ) : (
-                                                <a
-                                                    href={`${downloadDomain}${slugify(series.name)}`}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    style={{marginLeft: '6px', textDecoration: 'none'}}
-                                                >
-                                                    ⚠️
-                                                </a>
-                                            )}
-                                        </td>
-                                    )}
+                                    {showDownloadedCol && <LastDownloadedEpisodeCell series={series} downloadDomain={downloadDomain} rowKey={`current-no-next:${series.id ?? series.name}`} />}
                                     <td>
                                         {daysSinceLast !== null
                                             ? `${formatDaysAgo(daysSinceLast)} (${daysSinceLast * -1} days)`
