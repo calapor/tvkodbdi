@@ -21,6 +21,7 @@ A self-hosted web dashboard that tracks your favourite TV shows by aggregating d
 - **Cache-first responses** — a file-based TTL cache with stale-while-revalidate keeps the dashboard responsive even when an upstream API is slow or down; a banner is shown when data is served from cache.
 - **Offline-friendly frontend** — the dashboard hydrates instantly from `localStorage`, then refreshes in the background on tab-visibility changes and an hourly poll.
 - **Demo mode** — a static-data instance (`DEMO_MODE=true`) that serves canned payloads with no Kodi / TheTVDB / TMDb calls.
+- **Dev mode** — local static data (`DEV_MODE=true`) with one show marked as having no downloaded episodes, so the streaming-service picker can be tried without upstream services.
 - **No login** — access is controlled by where you deploy it (home LAN / cluster).
 
 ## Tech stack
@@ -62,6 +63,7 @@ Copy `backend/src/.env.example` to `backend/src/.env` and fill in your values.
 | `KODI_PASSWORD` | yes | Kodi HTTP password (default: `xbmc`) |
 | `CORS_ORIGIN` | no | Comma-separated allowed origins for the backend. Set for local dev; leave unset in production (backend is ClusterIP-only). |
 | `DEMO_MODE` | no | `true` serves static demo payloads and makes no upstream calls. |
+| `DEV_MODE` | no | `true` serves static local data and marks the “See” show as having no downloaded episode to exercise the streaming-service picker. Takes precedence over `DEMO_MODE`. |
 
 ## Getting started (local development)
 
@@ -72,6 +74,18 @@ docker compose up
 # Frontend  → http://localhost:80
 # Backend   → http://localhost:3000
 ```
+
+To try the streaming-service picker locally without configuring Kodi or API keys, start the backend in dev mode and the frontend with its downloaded-episode column enabled:
+
+```bash
+# Terminal 1
+cd backend && DEV_MODE=true pnpm start
+
+# Terminal 2
+cd frontend && REACT_APP_SHOW_DOWNLOADED_COL=true pnpm start
+```
+
+Open the frontend at `http://localhost:3001`. In the Ended Shows tab, “See” will have a blank service dropdown. Selecting Prime Video, Apple TV, or Netflix displays only its icon; double-click the icon to change the selection.
 
 For frontend hot-reload against a locally-run backend:
 

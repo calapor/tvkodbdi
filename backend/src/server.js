@@ -11,6 +11,7 @@ const { responseCache, TTL } = require('./cache');
 const { runPool } = require('./concurrency');
 
 const DEMO_MODE = process.env.DEMO_MODE === 'true';
+const DEV_MODE = process.env.DEV_MODE === 'true';
 
 const app = express();
 const CORS_ORIGIN = process.env.CORS_ORIGIN;
@@ -211,6 +212,12 @@ async function computeFavorites() {
 }
 
 app.get('/user/favorites', (req, res) => {
+    if (DEV_MODE) {
+        const favorites = require('./demo/favorites.json').map(show => ({ ...show }));
+        const showWithoutDownloads = favorites.find(show => show.name === 'See');
+        if (showWithoutDownloads) showWithoutDownloads.mostRecentLocal = null;
+        return res.json(favorites);
+    }
     if (DEMO_MODE) return res.json(require('./demo/favorites.json'));
     return serveWithCache(res, '/user/favorites', 'response:favorites', TTL.RESPONSE, computeFavorites, {
         refreshDynamic: refreshFavoriteDates,
@@ -270,7 +277,7 @@ async function computeLastPlayed() {
 }
 
 app.get('/user/lastplayed', (req, res) => {
-    if (DEMO_MODE) return res.json(require('./demo/lastplayed.json'));
+    if (DEV_MODE || DEMO_MODE) return res.json(require('./demo/lastplayed.json'));
     return serveWithCache(res, '/user/lastplayed', 'response:lastplayed', TTL.RESPONSE, computeLastPlayed);
 });
 

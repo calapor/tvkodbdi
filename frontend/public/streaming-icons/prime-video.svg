@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 32" role="img" aria-label="Prime Video">
+  <rect width="96" height="32" rx="5" fill="#fff"/>
+  <text x="8" y="22" fill="#159bd7" font-family="Arial,sans-serif" font-size="19" font-weight="700">prime</text>
+  <path d="M13 25c15 7 37 6 50-2" fill="none" stroke="#159bd7" stroke-width="2" stroke-linecap="round"/>
+  <path d="m59 20 5 3-5 3" fill="none" stroke="#159bd7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,6 +1,3 @@
-import {useState} from "react";
-
-
 export const slugify = (text) => {
     return text
         .toLowerCase()                       // 1. Convert to lowercase

@@ -1,5 +1,4 @@
 import React from 'react';
-import { formatDaysAgo } from '../utils/dateUtils';
 import '../App.css'; // or './App.css' depending on file location
 
 
@@ -26,15 +25,12 @@ export default function ActiveRuntimes({runtimeData, runtimeLoading}) {
                             series.nextUnwatched)
                             .sort((a, b) => new Date(b.lastplayed) - new Date(a.lastplayed))
                             .map((series) => {
-                                const today = new Date();
-                                const lastplayedDate = new Date(series.lastplayed);
                                 const image = series.image || 'https://via.placeholder.com/100x150?text=No+Image';
                                 let localNextSeason = null;
                                 let localName = null
                                 let localNextEpisode = null;
                                 let localNextRuntime = null;
                                 let formattedRuntime = null;
-                                let finaleType = null;
                                 let localNextEpisodeFinaleType = null;
 
                                 if (series.nextUnwatched && series.nextUnwatched.season && series.nextUnwatched.episode) {
@@ -58,12 +54,7 @@ export default function ActiveRuntimes({runtimeData, runtimeLoading}) {
 
 
                                 let localImage = image;
-                                let daysSinceLast = null;
                                 localName = series.showtitle
-                                if (!isNaN(lastplayedDate)) {
-                                    const diffTime = today - lastplayedDate;
-                                    daysSinceLast = Math.ceil(diffTime / (1000 * 60 * 60 * 24) * -1);
-                                }
 
                                 return (
                                     <tr key={series.id} className={getRuntimeClass(formattedRuntime)}><td><img
